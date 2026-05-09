@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motorsport Engineer | Portfolio</title>
+  <style>
+/* =========================================
+   MOTORSPORT ENGINEER PORTFOLIO — style.css
+   ========================================= */
+
+/* ---- RESET & BASE ---- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-0: #050810;
+  --bg-1: #080c18;
+  --bg-2: #0d1220;
+  --bg-card: rgba(255,255,255,0.04);
+  --bg-card-hover: rgba(255,255,255,0.07);
+
+  --blue: #00b4ff;
+  --blue-dim: rgba(0,180,255,0.15);
+  --blue-glow: 0 0 30px rgba(0,180,255,0.3);
+  --orange: #ff7b00;
+  --orange-dim: rgba(255,123,0,0.15);
+  --teal: #00ffcc;
+  --purple: #a855f7;
+
+  --text: #e2e8f0;
+  --text-muted: #7b8ba8;
+  --text-dim: #4a5568;
+  --border: rgba(255,255,255,0.08);
+
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--bg-0);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--blue-dim); color: var(--blue); }
+
+a { text-decoration: none; color: inherit; }
+
+/* ---- SCROLL PROGRESS ---- */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  z-index: 9999; width: 0%; transition: width 0.1s;
+}
+
+/* ---- MOUSE GLOW ---- */
+#mouse-glow {
+  position: fixed; pointer-events: none; z-index: 0;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,180,255,0.06) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
+}
+
+/* ---- LOADER ---- */
+#loader {
+  position: fixed; inset: 0;
+  background: var(--bg-0);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+
+.loader-inner { position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+.loader-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--blue);
+  border-right-color: var(--orange);
+  animation: spin 1s linear infinite;
+  position: absolute;
+}
+.loader-ring--2 {
+  width: 60px; height: 60px;
+  border-top-color: var(--orange);
+  border-right-color: var(--blue);
+  animation-direction: reverse;
+  animation-duration: 0.7s;
+}
+
+.loader-text {
+  margin-top: 60px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--blue);
+  letter-spacing: 4px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- NAVBAR ---- */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 5%;
+  transition: background var(--transition), backdrop-filter var(--transition), padding var(--transition);
+}
+#navbar.scrolled {
+  background: rgba(5,8,16,0.92);
+  backdrop-filter: blur(20px);
+  padding: 12px 5%;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.logo-bracket { color: var(--blue); }
+.logo-text { color: var(--text); padding: 0 2px; }
+
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  transition: color var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--blue);
+  transition: width var(--transition);
+}
+.nav-link:hover, .nav-link.active { color: var(--blue); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.nav-toggle {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+}
+.nav-toggle span {
+  width: 24px; height: 2px; background: var(--text);
+  transition: var(--transition);
+}
+
+/* ---- BUTTONS ---- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all var(--transition);
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: var(--blue);
+  color: #000;
+  font-weight: 600;
+}
+.btn-primary:hover {
+  background: #fff;
+  box-shadow: var(--blue-glow);
+  transform: translateY(-2px);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+}
+.btn-outline:hover {
+  background: var(--blue-dim);
+  box-shadow: var(--blue-glow);
+  transform: translateY(-2px);
+}
+.w-full { width: 100%; justify-content: center; }
+
+/* ---- SECTION SHARED ---- */
+.section { padding: 100px 0; position: relative; overflow: hidden; }
+.section-dark { background: var(--bg-1); }
+.section-inner { max-width: 1200px; margin: 0 auto; padding: 0 5%; }
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; width: 30px; height: 1px;
+  background: var(--blue);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  margin-bottom: 60px;
+  line-height: 1.2;
+}
+.text-accent { color: var(--blue); }
+
+/* ---- REVEAL ANIMATIONS ---- */
+.reveal-up, .reveal-left, .reveal-right {
+  opacity: 0;
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-up { transform: translateY(40px); }
+.reveal-left { transform: translateX(-40px); }
+.reveal-right { transform: translateX(40px); }
+.reveal-up.visible, .reveal-left.visible, .reveal-right.visible {
+  opacity: 1; transform: none;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
+#hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center;
+  overflow: hidden;
+  padding: 0 5%;
+}
+
+#hero-canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 1;
+  max-width: 800px;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--blue-dim);
+  border: 1px solid rgba(0,180,255,0.25);
+  border-radius: 100px;
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--blue);
+  margin-bottom: 28px;
+}
+.tag-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  color: #fff;
+}
+.cursor { color: var(--blue); animation: blink 1s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 60px; }
+
+.hero-stats { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--blue);
+  line-height: 1;
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.stat-div { width: 1px; height: 40px; background: var(--border); }
+
+.hero-scroll-hint {
+  position: absolute; bottom: 40px; right: 5%;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--text-dim), transparent);
+  animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* =========================================
+   ABOUT
+   ========================================= */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.5fr;
+  gap: 80px; align-items: center;
+}
+
+.about-img-wrap {
+  position: relative;
+  width: 280px; height: 280px;
+  margin: 0 auto 32px;
+}
+.about-img-placeholder {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+  color: var(--blue);
+  position: relative;
+  overflow: hidden;
+}
+.about-img-placeholder::before {
+  content: '';
+  position: absolute; inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue), var(--orange), transparent, var(--blue));
+  animation: spin 4s linear infinite;
+  z-index: -1;
+}
+.about-badge {
+  position: absolute; bottom: 10px; right: -10px;
+  background: var(--bg-1);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 14px;
+  font-size: 0.72rem;
+  display: flex; align-items: center; gap: 8px;
+  color: var(--text-muted);
+}
+.about-badge i { color: var(--blue); }
+
+.about-numbers { display: flex; gap: 16px; }
+.about-num-card {
+  flex: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  transition: var(--transition);
+}
+.about-num-card:hover { border-color: var(--blue); }
+.about-num-card.accent { border-color: rgba(255,123,0,0.3); }
+.about-num-card .num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.about-num-card.accent .num { color: var(--orange); }
+.about-num-card .label { font-size: 0.72rem; color: var(--text-muted); }
+
+.about-text { }
+.about-text p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.85;
+}
+.about-text strong { color: var(--blue); font-weight: 600; }
+
+.about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.tag {
+  background: var(--blue-dim);
+  border: 1px solid rgba(0,180,255,0.2);
+  color: var(--blue);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+}
+
+/* =========================================
+   SKILLS
+   ========================================= */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.skills-category {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  transition: var(--transition);
+}
+.skills-category:hover { border-color: rgba(0,180,255,0.2); background: var(--bg-card-hover); }
+
+.skills-cat-header {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.skills-cat-header i { font-size: 1.3rem; color: var(--blue); }
+.skills-cat-header h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* SKILL BARS */
+.skills-bars { display: flex; flex-direction: column; gap: 18px; }
+.skill-bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+.skill-name { font-size: 0.85rem; color: var(--text-muted); grid-column: 1; }
+.bar-track {
+  grid-column: 1; background: rgba(255,255,255,0.06);
+  border-radius: 100px; height: 6px; overflow: hidden;
+}
+.bar-fill {
+  height: 100%; border-radius: 100px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  width: 0%; transition: width 1.2s ease;
+  box-shadow: 0 0 8px rgba(0,180,255,0.5);
+}
+.skill-pct { font-family: var(--font-mono); font-size: 0.72rem; color: var(--blue); grid-row: 1; grid-column: 2; }
+
+/* SKILL CARDS SMALL */
+.skill-cards-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.skill-card-sm {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.skill-card-sm:hover { border-color: var(--blue); color: var(--blue); }
+.skill-card-sm i { font-size: 1rem; color: var(--blue); }
+
+/* SOFT SKILLS RINGS */
+.soft-skills { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.soft-skill { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.soft-ring {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: conic-gradient(var(--blue) var(--p), rgba(255,255,255,0.06) var(--p));
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.soft-ring::before {
+  content: '';
+  position: absolute;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--bg-1);
+}
+.soft-ring span {
+  position: relative; z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blue);
+}
+.soft-skill p { font-size: 0.78rem; color: var(--text-muted); text-align: center; }
+
+/* =========================================
+   PROJECTS
+   ========================================= */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.project-card:hover {
+  border-color: rgba(0,180,255,0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), var(--blue-glow);
+}
+
+.project-img {
+  position: relative; height: 200px;
+  overflow: hidden;
+}
+.project-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, rgba(0,180,255,0.08), rgba(0,180,255,0.03));
+  color: var(--blue);
+  transition: transform var(--transition);
+}
+.project-card:hover .project-img-placeholder { transform: scale(1.05); }
+.accent-orange { color: var(--orange) !important; background: linear-gradient(135deg, rgba(255,123,0,0.1), rgba(255,123,0,0.03)) !important; }
+.accent-teal { color: var(--teal) !important; background: linear-gradient(135deg, rgba(0,255,204,0.08), rgba(0,255,204,0.02)) !important; }
+.accent-purple { color: var(--purple) !important; background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(168,85,247,0.02)) !important; }
+
+.project-number {
+  position: absolute; top: 16px; right: 16px;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(255,255,255,0.05);
+  line-height: 1;
+}
+
+.project-content { padding: 28px; }
+.project-content h3 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #fff;
+}
+.project-content p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 20px; }
+
+.project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.project-tags span {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.project-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--blue);
+  transition: var(--transition);
+  letter-spacing: 1px;
+}
+.project-btn:hover { color: #fff; }
+.project-btn i { font-size: 0.8rem; }
+
+/* =========================================
+   CERTIFICATIONS
+   ========================================= */
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex; gap: 20px;
+  transition: all var(--transition);
+  position: relative; overflow: hidden;
+}
+.cert-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), transparent);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.cert-card:hover { border-color: rgba(0,180,255,0.25); transform: translateY(-4px); }
+.cert-card:hover::before { opacity: 1; }
+
+.cert-icon {
+  width: 52px; height: 52px; flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--blue-dim);
+  border: 1px solid rgba(0,180,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; color: var(--blue);
+}
+.cert-icon.accent { background: var(--orange-dim); border-color: rgba(255,123,0,0.2); color: var(--orange); }
+.cert-icon.teal { background: rgba(0,255,204,0.08); border-color: rgba(0,255,204,0.2); color: var(--teal); }
+.cert-icon.purple { background: rgba(168,85,247,0.1); border-color: rgba(168,85,247,0.2); color: var(--purple); }
+.cert-icon.orange { background: var(--orange-dim); border-color: rgba(255,123,0,0.2); color: var(--orange); }
+
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block; margin-bottom: 6px;
+}
+.cert-content h4 {
+  font-size: 0.9rem;
+  font-weight: 600; margin-bottom: 8px;
+}
+.cert-content p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.6; }
+.cert-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--teal);
+  background: rgba(0,255,204,0.08);
+  border: 1px solid rgba(0,255,204,0.2);
+  padding: 3px 10px; border-radius: 100px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   TIMELINE
+   ========================================= */
+.timeline {
+  position: relative;
+  padding-left: 60px;
+}
+.timeline::before {
+  content: '';
+  position: absolute; left: 19px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--blue), rgba(0,180,255,0.1));
+}
+
+.timeline-item {
+  position: relative; margin-bottom: 48px;
+}
+.timeline-item:last-child { margin-bottom: 0; }
+
+.tl-dot {
+  position: absolute; left: -51px; top: 0;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--bg-1);
+  border: 2px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+  color: var(--blue);
+  box-shadow: 0 0 20px rgba(0,180,255,0.3);
+}
+.tl-dot.accent { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 20px rgba(255,123,0,0.3); }
+.tl-dot.teal { border-color: var(--teal); color: var(--teal); box-shadow: 0 0 20px rgba(0,255,204,0.3); }
+.tl-dot.purple { border-color: var(--purple); color: var(--purple); box-shadow: 0 0 20px rgba(168,85,247,0.3); }
+.tl-dot.orange { border-color: var(--orange); color: var(--orange); box-shadow: 0 0 20px rgba(255,123,0,0.3); }
+
+.tl-content {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 28px;
+  transition: var(--transition);
+}
+.tl-content:hover { border-color: rgba(0,180,255,0.2); }
+
+.tl-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--blue);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block; margin-bottom: 8px;
+}
+.tl-content h4 { font-size: 1.05rem; font-weight: 600; margin-bottom: 8px; }
+.tl-content p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+/* =========================================
+   GALLERY
+   ========================================= */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 220px);
+  gap: 16px;
+}
+
+.gallery-item {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid var(--border);
+}
+.gi-large { grid-column: span 2; }
+
+.gallery-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  transition: transform 0.5s ease;
+  font-size: 0.8rem;
+}
+.gallery-placeholder i { font-size: 2.5rem; }
+.gallery-placeholder.accent-glow { color: rgba(0,180,255,0.3); }
+.gallery-placeholder.accent-glow i { text-shadow: 0 0 30px var(--blue); color: var(--blue); }
+
+.gallery-item:hover .gallery-placeholder { transform: scale(1.08); }
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  display: flex; align-items: flex-end; padding: 16px;
+  opacity: 0; transition: opacity var(--transition);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { font-size: 0.82rem; color: #fff; font-family: var(--font-mono); }
+
+/* =========================================
+   CONTACT
+   ========================================= */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 64px; align-items: start;
+}
+
+.contact-intro {
+  font-size: 0.92rem; color: var(--text-muted);
+  line-height: 1.85; margin-bottom: 36px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+.contact-link {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+.contact-link:hover { border-color: rgba(0,180,255,0.3); transform: translateX(4px); }
+.cl-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: var(--radius);
+  background: var(--blue-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--blue);
+}
+.cl-icon.linkedin { background: rgba(0,119,181,0.15); color: #0077b5; }
+.cl-icon.github { background: rgba(255,255,255,0.06); color: #fff; }
+.cl-icon.instagram { background: rgba(225,48,108,0.1); color: #e1306c; }
+.cl-text span { display: block; font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-dim); letter-spacing: 1px; text-transform: uppercase; }
+.cl-text strong { font-size: 0.85rem; color: var(--text); font-weight: 500; }
+
+/* CONTACT FORM */
+.contact-form {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  display: flex; flex-direction: column; gap: 20px;
+}
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.form-group input,
+.form-group textarea {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+  resize: none;
+  outline: none;
+}
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--blue); }
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text-dim); }
+
+/* =========================================
+   FOOTER
+   ========================================= */
+#footer {
+  background: var(--bg-1);
+  border-top: 1px solid var(--border);
+  padding: 48px 5%;
+  text-align: center;
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; }
+.footer-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+.footer-tagline { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 28px; }
+.footer-links {
+  display: flex; justify-content: center; gap: 32px;
+  margin-bottom: 24px;
+}
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+.footer-links a:hover { color: var(--blue); }
+.footer-copy {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   BACK TO TOP
+   ========================================= */
+#back-to-top {
+  position: fixed; bottom: 32px; right: 32px; z-index: 999;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: none; cursor: pointer;
+  color: #000; font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden;
+  transform: translateY(20px);
+  transition: all var(--transition);
+  box-shadow: 0 4px 20px rgba(0,180,255,0.4);
+}
+#back-to-top.visible { opacity: 1; visibility: visible; transform: none; }
+#back-to-top:hover { background: #fff; transform: translateY(-4px); }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+  .cert-grid { grid-template-columns: 1fr 1fr; }
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-visual { display: flex; flex-direction: column; align-items: center; }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: fixed; top: 0; right: -100%;
+    width: 260px; height: 100vh;
+    background: rgba(5,8,16,0.97);
+    border-left: 1px solid var(--border);
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    transition: right var(--transition);
+    backdrop-filter: blur(20px);
+  }
+  .nav-links.open { right: 0; }
+  .nav-toggle { display: flex; }
+
+  .skills-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gi-large { grid-column: span 2; }
+
+  .hero-btns { flex-direction: column; align-items: flex-start; }
+  .about-numbers { flex-direction: column; }
+
+  .timeline { padding-left: 44px; }
+  .tl-dot { left: -35px; width: 32px; height: 32px; font-size: 0.75rem; }
+}
+
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gi-large { grid-column: span 1; }
+  .hero-stats { gap: 20px; }
+  .stat-num { font-size: 1.8rem; }
+}
+
+</style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Syne:wght@400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-ring loader-ring--2"></div>
+      <div class="loader-text">INITIALIZING<span class="loader-dots">...</span></div>
+    </div>
+  </div>
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scroll-progress"></div>
+
+  <!-- MOUSE GLOW -->
+  <div id="mouse-glow"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">[</span>
+      <span class="logo-text">ME</span>
+      <span class="logo-bracket">]</span>
+    </div>
+    <div class="nav-toggle" id="nav-toggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero" class="nav-link">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#certifications" class="nav-link">Certs</a></li>
+      <li><a href="#timeline" class="nav-link">Journey</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-content">
+      <div class="hero-tag reveal-up">
+        <span class="tag-dot"></span>
+        <span>BTech Mechanical Engineering</span>
+      </div>
+      <h1 class="hero-heading reveal-up">
+        <span class="typed-text" id="typed"></span><span class="cursor">|</span>
+      </h1>
+      <p class="hero-sub reveal-up">Designing high-performance chassis systems through CAD, simulation, and engineering analysis.</p>
+      <div class="hero-btns reveal-up">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Projects</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#" class="btn btn-outline" download>
+          <i class="fas fa-download"></i>
+          <span>Download Resume</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal-up">
+        <div class="stat">
+          <span class="stat-num" data-target="4">0</span>
+          <span class="stat-label">Projects</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="10">0</span>
+          <span class="stat-label">CAD Tools</span>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <span class="stat-num" data-target="5">0</span>
+          <span class="stat-label">Certifications</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section id="about" class="section">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual reveal-left">
+          <div class="about-img-wrap">
+            <div class="about-img-placeholder">
+              <i class="fas fa-user-astronaut"></i>
+            </div>
+            <div class="about-badge">
+              <i class="fas fa-cog fa-spin"></i>
+              <span>Open to opportunities</span>
+            </div>
+          </div>
+          <div class="about-numbers">
+            <div class="about-num-card">
+              <span class="num">1st</span>
+              <span class="label">Year BTech</span>
+            </div>
+            <div class="about-num-card accent">
+              <span class="num">4+</span>
+              <span class="label">Projects Done</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-text reveal-right">
+          <div class="section-label">About Me</div>
+          <h2 class="section-heading">Engineering the Future of <span class="text-accent">Motorsport</span></h2>
+          <p>I'm a first-year BTech Mechanical Engineering student with an intense passion for motorsport engineering and race vehicle development. My journey began with a deep fascination for how race cars achieve extraordinary performance through meticulous engineering — and it hasn't slowed down since.</p>
+          <p>I specialize in <strong>go-kart chassis design</strong>, applying real engineering methodology — from tube selection and bending moment analysis to geometry planning and structural optimization. My workflow integrates CAD modeling in SolidWorks and CATIA with FEA simulations in ANSYS to validate every design decision with data.</p>
+          <p>Currently exploring structural mechanics, material science, and vehicle dynamics fundamentals, I'm building toward competing in <strong>Formula Student</strong> and contributing to professional motorsport engineering teams. Every calculation, every sketch, and every simulation is a step closer to the race track.</p>
+          <div class="about-tags">
+            <span class="tag">Formula Student Aspirant</span>
+            <span class="tag">Chassis Design</span>
+            <span class="tag">FEA Simulation</span>
+            <span class="tag">Vehicle Dynamics</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section id="skills" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-label reveal-up">Technical Arsenal</div>
+      <h2 class="section-heading reveal-up">Skills & <span class="text-accent">Capabilities</span></h2>
+
+      <div class="skills-grid">
+
+        <!-- Technical Skills -->
+        <div class="skills-category reveal-up">
+          <div class="skills-cat-header">
+            <i class="fas fa-drafting-compass"></i>
+            <h3>CAD & Engineering</h3>
+          </div>
+          <div class="skills-bars">
+            <div class="skill-bar" data-pct="85"><span class="skill-name">SolidWorks</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">85%</span></div>
+            <div class="skill-bar" data-pct="75"><span class="skill-name">CATIA V5</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">75%</span></div>
+            <div class="skill-bar" data-pct="70"><span class="skill-name">Fusion 360</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">70%</span></div>
+            <div class="skill-bar" data-pct="65"><span class="skill-name">AutoCAD</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">65%</span></div>
+            <div class="skill-bar" data-pct="72"><span class="skill-name">ANSYS</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">72%</span></div>
+          </div>
+        </div>
+
+        <!-- Analysis Skills -->
+        <div class="skills-category reveal-up">
+          <div class="skills-cat-header">
+            <i class="fas fa-atom"></i>
+            <h3>Analysis & Design</h3>
+          </div>
+          <div class="skills-bars">
+            <div class="skill-bar" data-pct="80"><span class="skill-name">Chassis Design</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">80%</span></div>
+            <div class="skill-bar" data-pct="75"><span class="skill-name">Structural Analysis</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">75%</span></div>
+            <div class="skill-bar" data-pct="70"><span class="skill-name">FEA</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">70%</span></div>
+            <div class="skill-bar" data-pct="65"><span class="skill-name">Vehicle Dynamics</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">65%</span></div>
+            <div class="skill-bar" data-pct="68"><span class="skill-name">Material Selection</span><div class="bar-track"><div class="bar-fill"></div></div><span class="skill-pct">68%</span></div>
+          </div>
+        </div>
+
+        <!-- Programming -->
+        <div class="skills-category reveal-up">
+          <div class="skills-cat-header">
+            <i class="fas fa-microchip"></i>
+            <h3>Programming & Tools</h3>
+          </div>
+          <div class="skill-cards-row">
+            <div class="skill-card-sm"><i class="fas fa-code"></i><span>C Programming</span></div>
+            <div class="skill-card-sm"><i class="fas fa-robot"></i><span>Arduino</span></div>
+            <div class="skill-card-sm"><i class="fas fa-ruler-combined"></i><span>Engineering Drawing</span></div>
+            <div class="skill-card-sm"><i class="fas fa-calculator"></i><span>Mech Calculations</span></div>
+            <div class="skill-card-sm"><i class="fas fa-industry"></i><span>Manufacturing</span></div>
+            <div class="skill-card-sm"><i class="fas fa-puzzle-piece"></i><span>Problem Solving</span></div>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="skills-category reveal-up">
+          <div class="skills-cat-header">
+            <i class="fas fa-brain"></i>
+            <h3>Soft Skills</h3>
+          </div>
+          <div class="soft-skills">
+            <div class="soft-skill"><div class="soft-ring" style="--p:88%"><span>88%</span></div><p>Team Work</p></div>
+            <div class="soft-skill"><div class="soft-ring" style="--p:92%"><span>92%</span></div><p>Rapid Learning</p></div>
+            <div class="soft-skill"><div class="soft-ring" style="--p:85%"><span>85%</span></div><p>Design Thinking</p></div>
+            <div class="soft-skill"><div class="soft-ring" style="--p:90%"><span>90%</span></div><p>Analytical</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section id="projects" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal-up">Engineering Work</div>
+      <h2 class="section-heading reveal-up">Featured <span class="text-accent">Projects</span></h2>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card reveal-up">
+          <div class="project-img">
+            <div class="project-img-placeholder">
+              <i class="fas fa-car-side"></i>
+            </div>
+            <div class="project-number">01</div>
+          </div>
+          <div class="project-content">
+            <h3>Go-Kart Chassis Design</h3>
+            <p>Designed and optimized a lightweight racing chassis using CAD tools and engineering calculations. Covered tube selection, structural strength, bending analysis, wheelbase planning, and overall chassis geometry for performance racing.</p>
+            <div class="project-tags">
+              <span>SolidWorks</span>
+              <span>CATIA V5</span>
+              <span>Chassis Design</span>
+              <span>Structural Analysis</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-btn"><i class="fas fa-eye"></i> View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card reveal-up">
+          <div class="project-img">
+            <div class="project-img-placeholder accent-orange">
+              <i class="fas fa-wave-square"></i>
+            </div>
+            <div class="project-number">02</div>
+          </div>
+          <div class="project-content">
+            <h3>Chassis FEA using ANSYS</h3>
+            <p>Performed comprehensive stress and deformation analysis on chassis members using ANSYS. Evaluated bending moments, material behavior, and structural integrity under real racing loads to validate design performance.</p>
+            <div class="project-tags">
+              <span>ANSYS</span>
+              <span>FEA</span>
+              <span>Stress Analysis</span>
+              <span>Deformation Study</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-btn"><i class="fas fa-eye"></i> View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card reveal-up">
+          <div class="project-img">
+            <div class="project-img-placeholder accent-teal">
+              <i class="fas fa-flask"></i>
+            </div>
+            <div class="project-number">03</div>
+          </div>
+          <div class="project-content">
+            <h3>5L Tank Redesign Concept</h3>
+            <p>Created an improved conical tank design concept focused on manufacturability, compactness, and structural simplicity. Eliminated unnecessary bends and fillets while maintaining integrity and ease of fabrication.</p>
+            <div class="project-tags">
+              <span>Fusion 360</span>
+              <span>CAD Design</span>
+              <span>Manufacturability</span>
+              <span>Concept Design</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-btn"><i class="fas fa-eye"></i> View Details</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card reveal-up">
+          <div class="project-img">
+            <div class="project-img-placeholder accent-purple">
+              <i class="fas fa-microscope"></i>
+            </div>
+            <div class="project-number">04</div>
+          </div>
+          <div class="project-content">
+            <h3>Material Research & Engineering Study</h3>
+            <p>In-depth study of AISI steel series, alloy selection criteria, yield strength comparison charts, and mechanical properties relevant to motorsport chassis engineering. Informed material choices for optimal strength-to-weight ratios.</p>
+            <div class="project-tags">
+              <span>Material Science</span>
+              <span>AISI Steel</span>
+              <span>Alloy Analysis</span>
+              <span>Motorsport Engineering</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="project-btn"><i class="fas fa-eye"></i> View Details</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CERTIFICATIONS ==================== -->
+  <section id="certifications" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-label reveal-up">Credentials</div>
+      <h2 class="section-heading reveal-up">Certifications & <span class="text-accent">Learning</span></h2>
+
+      <div class="cert-grid">
+
+        <div class="cert-card reveal-up">
+          <div class="cert-icon"><i class="fas fa-fire"></i></div>
+          <div class="cert-content">
+            <span class="cert-issuer">ANSYS Inc.</span>
+            <h4>ANSYS Structural Simulation</h4>
+            <p>Finite Element Analysis and structural simulation fundamentals for engineering applications.</p>
+            <div class="cert-badge">Verified</div>
+          </div>
+        </div>
+
+        <div class="cert-card reveal-up">
+          <div class="cert-icon accent"><i class="fas fa-cube"></i></div>
+          <div class="cert-content">
+            <span class="cert-issuer">CAD Institute</span>
+            <h4>CAD Design Certification</h4>
+            <p>Professional certification in 3D CAD modeling covering SolidWorks and design methodology.</p>
+            <div class="cert-badge">Verified</div>
+          </div>
+        </div>
+
+        <div class="cert-card reveal-up">
+          <div class="cert-icon teal"><i class="fas fa-laptop-code"></i></div>
+          <div class="cert-content">
+            <span class="cert-issuer">Engineering Academy</span>
+            <h4>Engineering Simulation Workshop</h4>
+            <p>Hands-on workshop covering simulation workflows, meshing strategies, and result interpretation.</p>
+            <div class="cert-badge">Completed</div>
+          </div>
+        </div>
+
+        <div class="cert-card reveal-up">
+          <div class="cert-icon purple"><i class="fas fa-flag-checkered"></i></div>
+          <div class="cert-content">
+            <span class="cert-issuer">Motorsport Academy</span>
+            <h4>Motorsport Engineering Fundamentals</h4>
+            <p>Race vehicle dynamics, chassis tuning principles, and performance engineering concepts.</p>
+            <div class="cert-badge">Completed</div>
+          </div>
+        </div>
+
+        <div class="cert-card reveal-up">
+          <div class="cert-icon orange"><i class="fas fa-graduation-cap"></i></div>
+          <div class="cert-content">
+            <span class="cert-issuer">Online Platform</span>
+            <h4>Mechanical Engineering Essentials</h4>
+            <p>Comprehensive online course covering mechanics, thermodynamics, and materials science foundations.</p>
+            <div class="cert-badge">Completed</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TIMELINE ==================== -->
+  <section id="timeline" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal-up">My Journey</div>
+      <h2 class="section-heading reveal-up">Engineering <span class="text-accent">Growth Path</span></h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item reveal-up">
+          <div class="tl-dot"><i class="fas fa-pencil-ruler"></i></div>
+          <div class="tl-content">
+            <span class="tl-date">Year 1 — Beginning</span>
+            <h4>Started Learning CAD</h4>
+            <p>Began exploring SolidWorks and AutoCAD. Created first 3D models and technical drawings, discovering the power of digital design tools.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up">
+          <div class="tl-dot accent"><i class="fas fa-users"></i></div>
+          <div class="tl-content">
+            <span class="tl-date">Early Involvement</span>
+            <h4>Joined Motorsport / Go-Kart Team</h4>
+            <p>Got involved with a go-kart racing team. Started understanding real-world chassis requirements and applied engineering thinking to racing problems.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up">
+          <div class="tl-dot teal"><i class="fas fa-calculator"></i></div>
+          <div class="tl-content">
+            <span class="tl-date">Skill Development</span>
+            <h4>Mastered Chassis Calculations</h4>
+            <p>Learned bending moment calculations, tube section analysis, torsional stiffness concepts, and chassis geometry planning for motorsport applications.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up">
+          <div class="tl-dot purple"><i class="fas fa-chart-bar"></i></div>
+          <div class="tl-content">
+            <span class="tl-date">Advanced Learning</span>
+            <h4>Started ANSYS Simulations</h4>
+            <p>Began running FEA simulations on chassis designs. Validated structural performance under racing loads and iterated designs based on simulation data.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-up">
+          <div class="tl-dot orange"><i class="fas fa-rocket"></i></div>
+          <div class="tl-content">
+            <span class="tl-date">Present</span>
+            <h4>Design Optimization & Growth</h4>
+            <p>Refining multi-tool workflows: CAD modeling → Structural Analysis → Design Iteration. Targeting Formula Student competition and internship opportunities.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALLERY ==================== -->
+  <section id="gallery" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-label reveal-up">Visual Work</div>
+      <h2 class="section-heading reveal-up">Project <span class="text-accent">Gallery</span></h2>
+
+      <div class="gallery-grid">
+        <div class="gallery-item gi-large reveal-up">
+          <div class="gallery-placeholder"><i class="fas fa-car"></i><span>Chassis Render</span></div>
+          <div class="gallery-overlay"><span>Go-Kart Chassis — Full Assembly</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <div class="gallery-placeholder"><i class="fas fa-object-group"></i><span>CAD Screenshot</span></div>
+          <div class="gallery-overlay"><span>SolidWorks — Tube Frame</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <div class="gallery-placeholder accent-glow"><i class="fas fa-fire-flame-curved"></i><span>ANSYS Result</span></div>
+          <div class="gallery-overlay"><span>Stress Distribution Map</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <div class="gallery-placeholder"><i class="fas fa-wrench"></i><span>Fabrication</span></div>
+          <div class="gallery-overlay"><span>Workshop — Chassis Build</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <div class="gallery-placeholder"><i class="fas fa-drafting-compass"></i><span>Engineering Drawing</span></div>
+          <div class="gallery-overlay"><span>Technical Drawing — Front View</span></div>
+        </div>
+        <div class="gallery-item reveal-up">
+          <div class="gallery-placeholder"><i class="fas fa-users"></i><span>Team Photo</span></div>
+          <div class="gallery-overlay"><span>Team — Race Day</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section">
+    <div class="section-inner">
+      <div class="section-label reveal-up">Get In Touch</div>
+      <h2 class="section-heading reveal-up">Let's <span class="text-accent">Connect</span></h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-info reveal-left">
+          <p class="contact-intro">Whether you're a Formula Student team, a motorsport company, or just want to discuss engineering — I'd love to connect. Open to internships, collaborations, and learning opportunities.</p>
+
+          <div class="contact-links">
+            <a href="mailto:your@email.com" class="contact-link">
+              <div class="cl-icon"><i class="fas fa-envelope"></i></div>
+              <div class="cl-text"><span>Email</span><strong>your@email.com</strong></div>
+            </a>
+            <a href="#" class="contact-link">
+              <div class="cl-icon linkedin"><i class="fab fa-linkedin"></i></div>
+              <div class="cl-text"><span>LinkedIn</span><strong>linkedin.com/in/yourprofile</strong></div>
+            </a>
+            <a href="#" class="contact-link">
+              <div class="cl-icon github"><i class="fab fa-github"></i></div>
+              <div class="cl-text"><span>GitHub</span><strong>github.com/yourusername</strong></div>
+            </a>
+            <a href="#" class="contact-link">
+              <div class="cl-icon instagram"><i class="fab fa-instagram"></i></div>
+              <div class="cl-text"><span>Instagram</span><strong>@yourhandle</strong></div>
+            </a>
+          </div>
+
+          <a href="#" class="btn btn-primary resume-btn" download>
+            <i class="fas fa-file-pdf"></i>
+            <span>Download Resume</span>
+          </a>
+        </div>
+
+        <div class="contact-form-wrap reveal-right">
+          <form class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" placeholder="John Smith" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" placeholder="Internship Opportunity / Collaboration" />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea rows="5" placeholder="Tell me about the opportunity..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">
+              <span>Send Message</span>
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">ME</span>
+        <span class="logo-bracket">]</span>
+      </div>
+      <p class="footer-tagline">Mechanical Engineer & Motorsport Designer</p>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2025 · Built with precision · All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script>
+/* =========================================
+   MOTORSPORT ENGINEER PORTFOLIO — script.js
+   ========================================= */
+
+'use strict';
+
+/* ---- LOADER ---- */
+window.addEventListener('load', () => {
+  const loader = document.getElementById('loader');
+  setTimeout(() => loader.classList.add('hidden'), 1200);
+});
+
+/* ---- SCROLL PROGRESS BAR ---- */
+const scrollProgress = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  scrollProgress.style.width = scrolled + '%';
+});
+
+/* ---- MOUSE GLOW EFFECT ---- */
+const mouseGlow = document.getElementById('mouse-glow');
+document.addEventListener('mousemove', (e) => {
+  mouseGlow.style.left = e.clientX + 'px';
+  mouseGlow.style.top = e.clientY + 'px';
+});
+
+/* ---- NAVBAR: SCROLL BEHAVIOR + MOBILE TOGGLE ---- */
+const navbar = document.getElementById('navbar');
+const navToggle = document.getElementById('nav-toggle');
+const navLinks = document.getElementById('nav-links');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+/* ---- ACTIVE NAV LINK ON SCROLL ---- */
+const sections = document.querySelectorAll('section[id]');
+const navLinkEls = document.querySelectorAll('.nav-link');
+
+const observerNav = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinkEls.forEach(l => l.classList.remove('active'));
+      const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+      if (activeLink) activeLink.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+
+sections.forEach(sec => observerNav.observe(sec));
+
+/* ---- TYPED TEXT EFFECT ---- */
+const phrases = [
+  'Mechanical Engineer',
+  'Motorsport Designer',
+  'Chassis Specialist',
+  'CAD & FEA Engineer',
+];
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typedEl = document.getElementById('typed');
+
+function typeEffect() {
+  const current = phrases[phraseIndex];
+  if (isDeleting) {
+    typedEl.textContent = current.substring(0, charIndex - 1);
+    charIndex--;
+    if (charIndex === 0) {
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+    setTimeout(typeEffect, 60);
+  } else {
+    typedEl.textContent = current.substring(0, charIndex + 1);
+    charIndex++;
+    if (charIndex === current.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 2000);
+    } else {
+      setTimeout(typeEffect, 90);
+    }
+  }
+}
+setTimeout(typeEffect, 1500);
+
+/* ---- HERO CANVAS: PARTICLE / GRID ANIMATION ---- */
+(function initCanvas() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let W, H, particles = [], gridLines = [];
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+    initParticles();
+    initGrid();
+  }
+
+  function initParticles() {
+    particles = [];
+    const count = Math.floor((W * H) / 18000);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 1.5 + 0.5,
+        alpha: Math.random() * 0.5 + 0.1,
+      });
+    }
+  }
+
+  function initGrid() {
+    gridLines = [];
+    const gapX = 80, gapY = 80;
+    for (let x = 0; x <= W; x += gapX) gridLines.push({ type: 'v', pos: x });
+    for (let y = 0; y <= H; y += gapY) gridLines.push({ type: 'h', pos: y });
+  }
+
+  function drawGrid() {
+    ctx.strokeStyle = 'rgba(0,180,255,0.03)';
+    ctx.lineWidth = 1;
+    gridLines.forEach(l => {
+      ctx.beginPath();
+      if (l.type === 'v') { ctx.moveTo(l.pos, 0); ctx.lineTo(l.pos, H); }
+      else { ctx.moveTo(0, l.pos); ctx.lineTo(W, l.pos); }
+      ctx.stroke();
+    });
+  }
+
+  function drawParticles() {
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,180,255,${p.alpha})`;
+      ctx.fill();
+
+      // Connect nearby particles
+      particles.forEach(p2 => {
+        const dx = p.x - p2.x, dy = p.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120 && dist > 0) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(0,180,255,${0.05 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      });
+
+      // Move
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    });
+  }
+
+  // Radial glow
+  function drawGlow() {
+    const grad = ctx.createRadialGradient(W * 0.15, H * 0.5, 0, W * 0.15, H * 0.5, W * 0.6);
+    grad.addColorStop(0, 'rgba(0,180,255,0.04)');
+    grad.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const grad2 = ctx.createRadialGradient(W * 0.9, H * 0.3, 0, W * 0.9, H * 0.3, W * 0.4);
+    grad2.addColorStop(0, 'rgba(255,123,0,0.03)');
+    grad2.addColorStop(1, 'transparent');
+    ctx.fillStyle = grad2;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    drawGrid();
+    drawGlow();
+    drawParticles();
+    requestAnimationFrame(animate);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  animate();
+})();
+
+/* ---- SCROLL REVEAL ANIMATIONS ---- */
+const revealEls = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      // Stagger siblings
+      const siblings = [...entry.target.parentElement.children].filter(
+        el => el.classList.contains('reveal-up') || el.classList.contains('reveal-left') || el.classList.contains('reveal-right')
+      );
+      const idx = siblings.indexOf(entry.target);
+      entry.target.style.transitionDelay = (idx * 80) + 'ms';
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+/* ---- SKILL BAR ANIMATION ---- */
+const skillBars = document.querySelectorAll('.skill-bar');
+
+const skillObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const pct = entry.target.dataset.pct;
+      entry.target.querySelector('.bar-fill').style.width = pct + '%';
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+skillBars.forEach(bar => skillObserver.observe(bar));
+
+/* ---- ANIMATED COUNTERS ---- */
+const counters = document.querySelectorAll('.stat-num');
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = +entry.target.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 30);
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(interval);
+        }
+        entry.target.textContent = current;
+      }, 50);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(c => counterObserver.observe(c));
+
+/* ---- BACK TO TOP BUTTON ---- */
+const backToTop = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) backToTop.classList.add('visible');
+  else backToTop.classList.remove('visible');
+});
+
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---- CONTACT FORM ---- */
+const contactForm = document.getElementById('contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = '<i class="fas fa-check"></i><span>Message Sent!</span>';
+    btn.style.background = 'var(--teal)';
+    btn.style.color = '#000';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.style.background = '';
+      btn.style.color = '';
+      contactForm.reset();
+    }, 3000);
+  });
+}
+
+/* ---- NAVBAR LOGO CLICK → SCROLL TOP ---- */
+document.querySelector('.nav-logo').addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ---- LOADER DOTS ANIMATION ---- */
+let dotsCount = 0;
+const loaderDots = document.querySelector('.loader-dots');
+if (loaderDots) {
+  setInterval(() => {
+    dotsCount = (dotsCount + 1) % 4;
+    loaderDots.textContent = '.'.repeat(dotsCount) || '...';
+  }, 400);
+}
+
+</script>
+</body>
+</html>
